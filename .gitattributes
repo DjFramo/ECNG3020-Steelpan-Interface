@@ -1,0 +1,14 @@
+# Normalise line endings: LF in the repo, native on checkout
+* text=auto
+*.sh   text eol=lf
+*.py   text eol=lf
+# MPLAB X and Windows batch files keep CRLF
+*.bat  text eol=crlf
+# Binary files: never diff or convert
+*.bin  binary
+*.hex  binary
+*.elf  binary
+*.png  binary
+*.jpg  binary
+*.pdf  binary
+*.wav  binary

@@ -1,0 +1,16 @@
+# ESP-IDF build output and generated config (settings live in sdkconfig.defaults)
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock
+# Note samples are copied in locally, not committed (CC BY-NC dataset)
+**/samples/samples.bin
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+# MPLAB X generated folders (tile firmware)
+tile/**/build/
+tile/**/dist/
+tile/**/nbproject/private/

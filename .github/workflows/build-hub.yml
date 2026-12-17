@@ -1,0 +1,43 @@
+# Builds every hub project on each push and pull request.
+# A red cross on GitHub means some hub project no longer compiles.
+name: build-hub
+
+on:
+  push:
+    paths: ["hub/**", "shared/**", ".github/workflows/build-hub.yml"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - hub/bringup/b01_board_alive
+          - hub/bringup/b02_i2s_sine
+          - hub/bringup/b03_i2c_scan
+          - hub/bringup/b04_samples
+          - hub/steelpan_hub
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache ESP-IDF tools
+        uses: actions/cache@v4
+        with:
+          path: ~/.espressif
+          key: idf-v6.1.1-esp32c3-${{ runner.os }}
+
+      - name: Get ESP-IDF v6.1.1
+        run: |
+          git clone --depth 1 --branch v6.1.1 --recursive --shallow-submodules \
+            https://github.com/espressif/esp-idf.git "$HOME/esp-idf"
+          "$HOME/esp-idf/install.sh" esp32c3
+
+      - name: Build
+        run: |
+          . "$HOME/esp-idf/export.sh"
+          cd "${{ matrix.project }}"
+          idf.py set-target esp32c3
+          idf.py build

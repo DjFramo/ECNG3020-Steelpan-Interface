@@ -1,0 +1,12 @@
+# Recorded settings for steelpan_hub. Never hand-edit sdkconfig; change these
+# lines instead (Design Decision Register X3, X8).
+CONFIG_IDF_TARGET="esp32c3"
+# 4 MB flash: the 1.37 MB of samples do not fit in the 2 MB default
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+# 1 ms tick: a 10 ms tick alone would break the 10 ms latency target
+CONFIG_FREERTOS_HZ=1000
+# Console on USB Serial/JTAG frees GPIO20/21 (same USB cable, same COM port)
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# Custom partition table with the 2 MiB "samples" partition
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
