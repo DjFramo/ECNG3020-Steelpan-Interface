@@ -1,4 +1,9 @@
-# Tile firmware (Phase 2, not started)
+# Pod firmware (Phase 2, not started)
+
+All 10 tile bodies are identical and carry no electronics. A pod (one PIC on
+stripboard in a small box) sits beside a tile and reads two tiles through 3.5 mm
+jacks: OWN and PAIR. The tile next to the pod plays the smart role. Build details:
+Tile Construction Package (Claude Doc), sections 2 and 8.
 
 Target: PIC16LF15323 (5 from ECNG stores; 2 PIC16F15323 spares), 14-pin DIP.
 Toolchain: MPLAB X IDE + XC8 + MCC, programmed over ICSP with an MPLAB Snap.
@@ -22,10 +27,11 @@ always matches the hub.
 
 Specified in the Hub Design Definition, section 6, and `shared/protocol/README.md`:
 
-- read two debounced inputs (own sensor, paired dumb tile);
+- read two debounced inputs (OWN on RA2, PAIR on RC2);
 - latch any press until the hub next reads;
 - time-stamp each change in 0.1 ms steps and report its age;
-- answer a 3-byte I2C read at its address (0x10 to 0x14).
+- read address links A0 to A2 (RC3 to RC5) at power-up and answer a 3-byte
+  I2C read at 0x10 + link value (SCL1 on RC0, SDA1 on RC1).
 
 ## Committing MPLAB X projects
 
