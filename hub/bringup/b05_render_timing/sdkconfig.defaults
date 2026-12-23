@@ -1,0 +1,10 @@
+# Same board settings as steelpan_hub (Design Decision Register X3, X8)
+CONFIG_IDF_TARGET="esp32c3"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# Custom partition table with the 2 MiB "samples" partition
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+# Idle-task run-time counter, used to report CPU load
+CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y

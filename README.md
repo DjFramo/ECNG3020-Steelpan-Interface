@@ -21,6 +21,7 @@ hub/                   ESP32-C3 hub (ESP-IDF v6.1.1)
     b02_i2s_sine/      440 Hz tone to MAX98357A + speaker and PCM5102
     b03_i2c_scan/      TCA9548A and each spoke channel
     b04_samples/       samples partition: plays the 13 notes in turn
+    b05_render_timing/ mixer timing and CPU load on a bare XIAO, no wiring (U-T05)
   steelpan_hub/        the hub firmware (Phase 1: mixer + button stand-in)
 tile/                  PIC16 tile firmware (Phase 2, MPLAB X + XC8)
 tools/                 check_samples.py and analysis scripts
@@ -33,7 +34,7 @@ docs/                  index of the design documents and repo conventions
 
 | Part | State |
 |---|---|
-| Hub bring-up tests B01 to B04 | Written, builds; not yet run on hardware |
+| Hub bring-up tests B01 to B05 | Written, builds; not yet run on hardware |
 | Hub firmware (mixer, F-22 fixed delay) | Written, builds; buttons stand in for tiles |
 | Hub tile polling | Not started |
 | Tile firmware | Not started |
@@ -65,7 +66,7 @@ idf.py build flash monitor
 
 ## Note samples
 
-`b04_samples` and `steelpan_hub` need the note samples in flash.
+`b04_samples`, `b05_render_timing` and `steelpan_hub` need the note samples in flash.
 Copy `samples.bin` from the SASS-E pipeline's `out/` folder into the project's
 `samples/` folder before flashing; `idf.py flash` then writes it to the
 `samples` partition at 0x110000 automatically. Check the file first:
@@ -79,4 +80,5 @@ python tools/check_samples.py hub/steelpan_hub/samples/samples.bin
 ## Order of work
 
 Run the bring-up tests in order, B01 to B04, and record each result in the
-Verification and Test Plan before moving to `steelpan_hub`.
+Verification and Test Plan before moving to `steelpan_hub`. B05 needs no wiring, so it
+can be run first on a bare XIAO.

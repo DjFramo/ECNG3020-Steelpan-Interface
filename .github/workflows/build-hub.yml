@@ -19,6 +19,7 @@ jobs:
           - hub/bringup/b02_i2s_sine
           - hub/bringup/b03_i2c_scan
           - hub/bringup/b04_samples
+          - hub/bringup/b05_render_timing
           - hub/steelpan_hub
     steps:
       - uses: actions/checkout@v4
