@@ -14,7 +14,8 @@
 I kept 1 to 8 notes sounding for 10 s each, restarting them every 0.5 s, then sent a new note every 10 ms for 20 s ("storm"),
 then kept 8 notes sounding for 60 minutes ("soak"). The mixer
 fills one block of 64 samples every 1451 us. A phase passes if the slowest block takes less than
-1451 us, with no DMA underruns and no late notes. The samples passed `tools/check_samples.py`.
+1451 us, with no DMA underruns and no late notes. The samples passed `tools/check_samples.py`. I ran the check again after the tests:
+PASS with no warning, so the file is the pipeline output with SHA-256 `2A6B528B...D8872E`.
 
 ## Measurements
 
