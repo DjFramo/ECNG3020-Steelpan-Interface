@@ -7,7 +7,7 @@
 | Code version | `3793801` (project `hub/bringup/b05_render_timing`), ESP-IDF v6.1.1 |
 | Hardware | One XIAO ESP32-C3 (chip revision 0.4, 160 MHz), bare board on USB, nothing wired |
 | Requirement(s) | P-12, P-13 (part), Hub Design Definition task T1 |
-| Result | PASS: short test and 60-minute soak, with 3 blocks of 64 samples |
+| Result | PASS: short test and 60-minute soak, with 3 blocks of 64 samples; short test PASS with 6 blocks of 32 samples |
 
 ## Procedure followed
 
@@ -46,10 +46,30 @@ Soak, 60 rows of one minute each:
   is 60 % longer. With 319 us, the utilisation of the three periodic tasks rises from about 0.22 to
   about 0.31, still below the Liu and Layland bound of 0.78 for three tasks.
 
+## Comparison: 6 blocks of 32 samples (commit `ce05a6a`)
+
+I repeated the short test with smaller blocks. The queue still holds 4.35 ms of sound, so the
+protection against gaps is the same, but the calculated foot-to-sound delay falls by 0.7 ms.
+
+| 8 notes sounding | 3 x 64 (design) | 6 x 32 |
+|---|---|---|
+| Time limit per block (us) | 1451 | 725 |
+| Mean (us) | 178.0 | 89.9 |
+| Slowest, sweep (us) | 319 | 207 |
+| Slowest, share of limit | 22 % | 29 % |
+| Slowest, storm (us) | 239 | 142 |
+| CPU load, sweep | 14.9 % | 16.4 % |
+| Underruns, late notes (all phases) | 0, 0 | 0, 0 |
+| Calculated foot to sound (ms) | 8.7 | 8.0 |
+
+Decision: keep 3 x 64 for now, because it already meets the 10 ms target on paper and leaves the
+larger timing margin. 6 x 32 is the first fallback if the measured delay is above 10 ms.
+
 ## Evidence files
 
 - `log_2026-12-24_short.txt`: excerpt of the serial output from the first run (boot summary and every RESULT line)
 - `log_2026-12-24_3x64_full.txt`: full serial output of the second run, with the soak
+- `log_2026-12-24_6x32_short.txt`: excerpt of the 6 x 32 run
 
 ## Notes and follow-up
 
@@ -57,5 +77,4 @@ Soak, 60 rows of one minute each:
   not yet the full system load. Their times above are still estimates.
 - This is the time to compute the sound, not the delay from foot to sound.
 - No amplifier was connected, so nothing was listened to.
-- Next: repeat the test with 6 blocks of 32 samples, which keeps the same 4.35 ms of queued sound and
-  should cut the calculated foot-to-sound delay by about 0.7 ms.
+- The 6 x 32 option has only had the short test. Run the 60-minute soak on it if the design changes to it.

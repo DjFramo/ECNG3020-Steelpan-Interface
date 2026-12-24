@@ -1,0 +1,22 @@
+I (24) boot: ESP-IDF v6.1.1 2nd stage bootloader
+I (24) boot: chip revision: v0.4
+I (74) cpu_start: cpu freq: 160000000 Hz
+I (74) app_init: Project name:     b05_render_timing
+I (74) app_init: App version:      ce05a6a
+I (74) app_init: Compile time:     Dec 24 2026 18:15:58
+I (74) app_init: ELF file SHA256:  836c33594...
+I (79) samples: mapped 1366536 bytes at 0x00110000 (13 notes)
+I (82) audio_out: I2S up: 44100 Hz, 16-bit stereo, DMA 6 x 32 frames
+I (3083) b05: CPU 160 MHz, block 725 us, DMA 6 x 32
+I (3083) b05: fixed delay 7800 us
+I (3083) b05: RESULT,phase,notes,blocks,mean_us,max_us,cpu_pct,underruns,late,steals,verdict
+I (13083) b05: RESULT,sweep,1,13780,22.0,76,6.4,0,0,0,PASS
+I (23083) b05: RESULT,sweep,2,13781,31.7,101,7.8,0,0,0,PASS
+I (33084) b05: RESULT,sweep,3,13781,41.4,128,9.3,0,0,0,PASS
+I (43084) b05: RESULT,sweep,4,13780,51.2,154,10.7,0,0,0,PASS
+I (53085) b05: RESULT,sweep,5,13782,61.1,182,12.2,0,0,0,PASS
+I (63085) b05: RESULT,sweep,6,13780,70.8,190,13.6,0,0,0,PASS
+I (73085) b05: RESULT,sweep,7,13781,80.5,202,15.1,0,0,0,PASS
+I (83086) b05: RESULT,sweep,8,13781,89.9,207,16.4,0,0,0,PASS
+I (103086) b05: RESULT,storm,8,27562,93.5,142,17.2,0,0,1995,PASS
+I (103087) b05: SHORT TEST PASS. Soak starts: leave it for 60 min, or stop here.
