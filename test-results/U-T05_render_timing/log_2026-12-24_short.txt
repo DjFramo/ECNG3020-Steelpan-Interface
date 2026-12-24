@@ -1,0 +1,23 @@
+I (24) boot: ESP-IDF v6.1.1 2nd stage bootloader
+I (24) boot: chip revision: v0.4
+I (25) boot.esp32c3: SPI Speed      : 80MHz
+I (25) boot.esp32c3: SPI Mode       : DIO
+I (74) cpu_start: cpu freq: 160000000 Hz
+I (74) app_init: Project name:     b05_render_timing
+I (74) app_init: App version:      3793801
+I (74) app_init: Compile time:     Dec 24 2026 15:54:44
+I (74) app_init: ELF file SHA256:  9c03725a8...
+I (79) samples: mapped 1366536 bytes at 0x00110000 (13 notes)
+I (82) audio_out: I2S up: 44100 Hz, 16-bit stereo, DMA 3 x 64 frames
+I (3082) b05: CPU 160 MHz, block 1451 us, DMA 3 x 64
+I (3082) b05: RESULT,phase,notes,blocks,mean_us,max_us,cpu_pct,underruns,late,steals,verdict
+I (13082) b05: RESULT,sweep,1,6890,39.6,105,4.7,0,0,0,PASS
+I (23082) b05: RESULT,sweep,2,6890,59.5,150,6.2,0,0,0,PASS
+I (33082) b05: RESULT,sweep,3,6891,79.3,195,7.6,0,0,0,PASS
+I (43082) b05: RESULT,sweep,4,6890,99.1,240,9.1,0,0,0,PASS
+I (53083) b05: RESULT,sweep,5,6890,119.1,292,10.6,0,0,0,PASS
+I (63083) b05: RESULT,sweep,6,6890,138.8,294,12.0,0,0,0,PASS
+I (73084) b05: RESULT,sweep,7,6890,158.3,307,13.5,0,0,0,PASS
+I (83085) b05: RESULT,sweep,8,6891,178.0,319,14.9,0,0,0,PASS
+I (103085) b05: RESULT,storm,8,13781,185.0,239,15.7,0,0,1995,PASS
+I (103085) b05: SHORT TEST PASS. Soak starts: leave it for 60 min, or stop here.
