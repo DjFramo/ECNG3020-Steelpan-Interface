@@ -1,0 +1,118 @@
+I (24) boot: ESP-IDF v6.1.1 2nd stage bootloader
+I (24) boot: compile time Dec 24 2026 15:56:58
+I (24) boot: chip revision: v0.4
+I (25) boot.esp32c3: SPI Speed      : 80MHz
+I (25) boot.esp32c3: SPI Mode       : DIO
+I (25) boot.esp32c3: SPI Flash Size : 4MB
+I (25) boot: Partition Table:
+I (25) boot: ## Label            Usage          Type ST Offset   Length
+I (25) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (26) boot:  2 factory          factory app      00 00 00010000 00100000
+I (26) boot:  3 samples          Unknown data     01 40 00110000 00200000
+I (27) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=0a75ch ( 42844) map
+I (34) esp_image: segment 1: paddr=0001a784 vaddr=3fc8a400 size=019c0h (  6592) load
+I (36) esp_image: segment 2: paddr=0001c14c vaddr=40380000 size=03ecch ( 16076) load
+I (39) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=190f8h (102648) map
+I (56) esp_image: segment 4: paddr=00039120 vaddr=40383ecc size=064fch ( 25852) load
+I (61) esp_image: segment 5: paddr=0003f624 vaddr=50000000 size=00024h (    36) load
+I (65) boot: Loaded app from partition at offset 0x10000
+I (65) cpu_start: Unicore app
+I (74) cpu_start: Pro cpu start user code
+I (74) cpu_start: cpu freq: 160000000 Hz
+I (74) app_init: Application information:
+I (74) app_init: Project name:     b05_render_timing
+I (74) app_init: App version:      3793801
+I (74) app_init: Compile time:     Dec 24 2026 15:54:44
+I (74) app_init: ELF file SHA256:  9c03725a8...
+I (74) app_init: ESP-IDF:          v6.1.1
+I (74) efuse_init: Min chip rev:     v0.3
+I (74) efuse_init: Max chip rev:     v1.99 
+I (75) efuse_init: Chip rev:         v0.4
+I (75) heap_init: Initializing. RAM available for dynamic allocation:
+I (75) heap_init: At 3FC8D1E0 len 00032E20 (203 KiB): RAM
+I (75) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM
+I (75) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM
+I (75) heap_init: At 50000024 len 00001FC4 (7 KiB): RTCRAM
+I (76) spi_flash: detected chip: generic
+I (77) spi_flash: flash io: dio
+I (77) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (77) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (78) main_task: Started on CPU0
+I (78) main_task: Calling app_main()
+I (79) samples: mapped 1366536 bytes at 0x00110000 (13 notes)
+I (82) audio_out: I2S up: 44100 Hz, 16-bit stereo, DMA 3 x 64 frames
+I (3082) b05: CPU 160 MHz, block 1451 us, DMA 3 x 64
+I (3082) b05: RESULT,phase,notes,blocks,mean_us,max_us,cpu_pct,underruns,late,steals,verdict
+I (13082) b05: RESULT,sweep,1,6890,39.6,104,4.7,0,0,0,PASS
+I (23082) b05: RESULT,sweep,2,6890,59.4,150,6.2,0,0,0,PASS
+I (33082) b05: RESULT,sweep,3,6891,79.3,196,7.6,0,0,0,PASS
+I (43082) b05: RESULT,sweep,4,6890,99.1,240,9.1,0,0,0,PASS
+I (53083) b05: RESULT,sweep,5,6890,119.1,294,10.6,0,0,0,PASS
+I (63083) b05: RESULT,sweep,6,6890,138.8,294,12.0,0,0,0,PASS
+I (73084) b05: RESULT,sweep,7,6890,158.3,307,13.5,0,0,0,PASS
+I (83085) b05: RESULT,sweep,8,6891,178.0,319,14.9,0,0,0,PASS
+I (103085) b05: RESULT,storm,8,13781,185.0,238,15.7,0,0,1995,PASS
+I (103085) b05: SHORT TEST PASS. Soak starts: leave it for 60 min, or stop here.
+I (163086) b05: RESULT,soak,8,41343,177.8,314,14.9,0,0,6,PASS
+I (223087) b05: RESULT,soak,8,41344,177.8,317,14.9,0,0,0,PASS
+I (283087) b05: RESULT,soak,8,41344,177.8,314,14.9,0,0,0,PASS
+I (343087) b05: RESULT,soak,8,41343,177.8,314,14.9,0,0,0,PASS
+I (403088) b05: RESULT,soak,8,41344,177.8,317,14.9,0,0,0,PASS
+I (463088) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (523089) b05: RESULT,soak,8,41344,177.8,316,14.9,0,0,0,PASS
+I (583090) b05: RESULT,soak,8,41344,177.8,314,14.9,0,0,0,PASS
+I (643091) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (703091) b05: RESULT,soak,8,41344,177.8,314,14.9,0,0,0,PASS
+I (763091) b05: RESULT,soak,8,41343,177.8,314,14.9,0,0,0,PASS
+I (823092) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (883092) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (943093) b05: RESULT,soak,8,41344,177.8,314,14.9,0,0,0,PASS
+I (1003094) b05: RESULT,soak,8,41344,177.8,314,14.9,0,0,0,PASS
+I (1063095) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (1123095) b05: RESULT,soak,8,41344,177.8,314,14.9,0,0,0,PASS
+I (1183095) b05: RESULT,soak,8,41343,177.8,314,14.9,0,0,0,PASS
+I (1243096) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (1303096) b05: RESULT,soak,8,41344,177.8,317,14.9,0,0,0,PASS
+I (1363097) b05: RESULT,soak,8,41344,177.8,316,14.9,0,0,0,PASS
+I (1423098) b05: RESULT,soak,8,41344,177.8,314,14.9,0,0,0,PASS
+I (1483099) b05: RESULT,soak,8,41344,177.8,314,14.9,0,0,0,PASS
+I (1543099) b05: RESULT,soak,8,41344,177.8,314,14.9,0,0,0,PASS
+I (1603099) b05: RESULT,soak,8,41343,177.8,314,14.9,0,0,0,PASS
+I (1663100) b05: RESULT,soak,8,41344,177.8,317,14.9,0,0,0,PASS
+I (1723100) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (1783101) b05: RESULT,soak,8,41344,177.8,316,14.9,0,0,0,PASS
+I (1843102) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (1903103) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (1963103) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (2023103) b05: RESULT,soak,8,41343,177.8,314,14.9,0,0,0,PASS
+I (2083104) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (2143104) b05: RESULT,soak,8,41344,177.8,314,14.9,0,0,0,PASS
+I (2203105) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (2263106) b05: RESULT,soak,8,41344,177.8,317,14.9,0,0,0,PASS
+I (2323107) b05: RESULT,soak,8,41344,177.8,314,14.9,0,0,0,PASS
+I (2383107) b05: RESULT,soak,8,41344,177.8,314,14.9,0,0,0,PASS
+I (2443107) b05: RESULT,soak,8,41343,177.8,314,14.9,0,0,0,PASS
+I (2503108) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (2563108) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (2623109) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (2683110) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (2743111) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (2803111) b05: RESULT,soak,8,41344,177.8,314,14.9,0,0,0,PASS
+I (2863111) b05: RESULT,soak,8,41343,177.8,314,14.9,0,0,0,PASS
+I (2923112) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (2983112) b05: RESULT,soak,8,41344,177.8,314,14.9,0,0,0,PASS
+I (3043112) b05: RESULT,soak,8,41343,177.8,314,14.9,0,0,0,PASS
+I (3103113) b05: RESULT,soak,8,41344,177.8,316,14.9,0,0,0,PASS
+I (3163113) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (3223114) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (3283114) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (3343114) b05: RESULT,soak,8,41343,177.8,316,14.9,0,0,0,PASS
+I (3403115) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (3463115) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (3523115) b05: RESULT,soak,8,41343,177.8,314,14.9,0,0,0,PASS
+I (3583116) b05: RESULT,soak,8,41344,177.8,314,14.9,0,0,0,PASS
+I (3643116) b05: RESULT,soak,8,41344,177.8,315,14.9,0,0,0,PASS
+I (3703116) b05: RESULT,soak,8,41343,177.8,314,14.9,0,0,0,PASS
+I (3703117) b05: ALL DONE: PASS
+I (3703117) main_task: Returned from app_main()

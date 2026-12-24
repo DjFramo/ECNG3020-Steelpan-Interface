@@ -15,7 +15,9 @@
 #define MIXER_SLOTS           10     /* 8 sounding + 2 for fade-out tails */
 #define MIXER_FADE_SAMPLES    88     /* 2 ms fade on steal and retrigger (A12, F-19) */
 #define MIXER_VOLUME_STEPS    8      /* steps 0..7, 4 dB apart (A9) */
+#ifndef MIXER_FIXED_DELAY_US
 #define MIXER_FIXED_DELAY_US  8500   /* press time stamp to sound, section 4 */
+#endif
 
 typedef struct {
     uint32_t requests;      /* notes asked for */

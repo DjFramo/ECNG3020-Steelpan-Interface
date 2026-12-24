@@ -42,3 +42,15 @@ jobs:
           cd "${{ matrix.project }}"
           idf.py set-target esp32c3
           idf.py build
+
+      - name: Build b05 with 6 x 32 blocks
+        if: matrix.project == 'hub/bringup/b05_render_timing'
+        run: |
+          . "$HOME/esp-idf/export.sh"
+          cd "${{ matrix.project }}"
+          idf.py -B build_6x32 -DBLOCK_FRAMES=32 -DDMA_BUFFERS=6 -DFIXED_DELAY_US=7800 build
+          grep -q "AUDIO_BLOCK_FRAMES=32" build_6x32/compile_commands.json
+          grep -q "AUDIO_DMA_BUFFERS=6" build_6x32/compile_commands.json
+          grep -q "MIXER_FIXED_DELAY_US=7800" build_6x32/compile_commands.json
+          riscv32-esp-elf-nm -S build/b05_render_timing.elf | grep s_stereo
+          riscv32-esp-elf-nm -S build_6x32/b05_render_timing.elf | grep s_stereo

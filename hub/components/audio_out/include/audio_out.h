@@ -12,8 +12,14 @@
 #include "esp_err.h"
 
 #define AUDIO_SAMPLE_RATE_HZ  44100
+/* The defaults are the design values. A test build may override them from the
+ * command line (see bringup/b05_render_timing/CMakeLists.txt). */
+#ifndef AUDIO_BLOCK_FRAMES
 #define AUDIO_BLOCK_FRAMES    64      /* 1.45 ms per block at 44.1 kHz */
+#endif
+#ifndef AUDIO_DMA_BUFFERS
 #define AUDIO_DMA_BUFFERS     3       /* 3 x 64 frames = 4.35 ms queued */
+#endif
 
 /* Start the I2S channel and pre-fill it with silence. Audio stays muted
  * (AUDIO_EN low) until audio_out_unmute() is called. */

@@ -14,7 +14,7 @@
  * Each result line starts with "RESULT," so it can be copied out as CSV.
  *
  * Pass if:
- *   - max_us stays under 1451 us (one 64-sample block at 44.1 kHz) in every row;
+ *   - max_us stays under one block (1451 us for 64 samples at 44.1 kHz) in every row;
  *   - underruns and late are 0 in every row;
  *   - max_us is noted and used as the measured C of audio_task's mixer part in
  *     the utilisation check (Hub Design Definition, section 3; estimate 200 us).
@@ -149,6 +149,7 @@ void app_main(void)
 
     ESP_LOGI(TAG, "CPU %d MHz, block %d us, DMA %d x %d", CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ,
              BLOCK_US, AUDIO_DMA_BUFFERS, AUDIO_BLOCK_FRAMES);
+    ESP_LOGI(TAG, "fixed delay %d us", MIXER_FIXED_DELAY_US);
     ESP_LOGI(TAG, "RESULT,phase,notes,blocks,mean_us,max_us,cpu_pct,underruns,late,steals,verdict");
 
     mark_t m;
